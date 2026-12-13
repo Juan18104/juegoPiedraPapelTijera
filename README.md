@@ -12,7 +12,7 @@ Proyecto integrador de la asignatura **Lógica de Programación**.
 
 Desarrollar en Python un juego de piedra, papel o tijera en consola, en el que una persona juega contra la computadora. El sistema permite jugar sin necesitar a otra persona: la computadora elige su jugada al azar y la mantiene oculta para que el juego sea justo, y el programa se encarga de llevar el marcador, controlar los empates y mostrar un resumen al final.
 
-Con este proyecto se aplican los contenidos de la asignatura: variables, operaciones matemáticas y lógicas, estructuras condicionales (`if`, `elif`, `else`), estructuras repetitivas (`while`, `for`) y estructuras de datos (tuplas, listas y diccionarios).
+Con este proyecto se aplican los contenidos de la asignatura: variables, operaciones matemáticas y lógicas, estructuras condicionales (`if`, `elif`, `else`), estructuras repetitivas (`while`, `for`), estructuras de datos (tuplas, listas y diccionarios) y funciones, que permiten organizar el código en partes con una tarea clara, como pedir el número de rondas, decidir quién gana la ronda o mostrar el resumen.
 
 ## Descripción de funcionalidades
 
@@ -22,7 +22,7 @@ Con este proyecto se aplican los contenidos de la asignatura: variables, operaci
 
 3. **Jugar una ronda:** al inicio de cada ronda se muestra en qué ronda va la partida y el marcador. La computadora elige al azar con el módulo `random` y su jugada queda oculta hasta que el jugador elige piedra, papel o tijera. Después se muestran las dos elecciones.
 
-4. **Decidir quién gana la ronda:** las reglas están guardadas en un diccionario que indica a qué jugada le gana cada una: piedra vence a tijera, tijera vence a papel y papel vence a piedra. Si los dos eligen lo mismo es empate: la ronda se repite y no cuenta.
+4. **Decidir quién gana la ronda:** la función `decidirGanadorRonda` usa un diccionario que indica a qué jugada le gana cada una: piedra vence a tijera, tijera vence a papel y papel vence a piedra. Si los dos eligen lo mismo es empate: la ronda se repite y no cuenta.
 
 5. **Abandonar partida:** en cada ronda el jugador puede elegir la opción de abandonar. El programa le pide confirmar; si confirma, la partida se descarta y se regresa al inicio, y si no confirma, sigue jugando.
 
