@@ -3,80 +3,115 @@
 
 import random  # para que la computadora elija su jugada al azar
 
+# tuplas: datos fijos que no cambian durante el juego
+jugadasDisponibles = ("Piedra", "Papel", "Tijera")
+rondasPermitidas = ("1", "3", "5", "10")
+
+# diccionario: cada jugada y la jugada a la que le gana
+leGanaA = {"Piedra": "Tijera", "Papel": "Piedra", "Tijera": "Papel"}
+
 print("Bienvenido a Piedra, papel o tijera")
 
-nombreJugador = input("Ingresa tu nombre: ")
+partidaTerminada = False
 
-numeroRondas = input("\n¿Cuántas rondas quieres jugar? (1, 3, 5 o 10): ")
+# si el jugador abandona, la partida se descarta y se regresa al inicio
+while not partidaTerminada:
+    nombreJugador = input("\nIngresa tu nombre: ")
 
-# solo se permiten 1, 3, 5 o 10 rondas
-while numeroRondas != "1" and numeroRondas != "3" and numeroRondas != "5" and numeroRondas != "10":
-    numeroRondas = input("Opción no válida, elige 1, 3, 5 o 10: ")
+    numeroRondas = input("\n¿Cuántas rondas quieres jugar? (1, 3, 5 o 10): ")
 
-numeroRondas = int(numeroRondas)
+    while numeroRondas not in rondasPermitidas:
+        numeroRondas = input("Opción no válida, elige 1, 3, 5 o 10: ")
 
-victoriasJugador = 0
-victoriasComputadora = 0
+    numeroRondas = int(numeroRondas)
 
-print("\n¡Comienza la partida!")
+    victoriasJugador = 0
+    victoriasComputadora = 0
+    rondasCompletadas = 0
+    empates = 0
+    partidaAbandonada = False
 
-# se juega una ronda por cada vuelta del for
-for ronda in range(1, numeroRondas + 1):
-    hayEmpate = True
+    # lista: guarda lo que pasó en cada ronda para el resumen final
+    historialRondas = []
 
-    # si hay empate la ronda se repite y no cuenta como completada
-    while hayEmpate:
-        print("\nRonda", ronda, "de", numeroRondas)
+    print("\n¡Comienza la partida!")
 
-        # la computadora elige primero, pero no se muestra hasta que el jugador elija
-        opcionComputadora = random.randint(1, 3)
+    while rondasCompletadas < numeroRondas and not partidaAbandonada:
+        print("\nRonda", rondasCompletadas + 1, "de", numeroRondas)
+        print("Marcador:", nombreJugador, victoriasJugador, "-", victoriasComputadora, "Computadora")
 
-        print("1. Piedra")
-        print("2. Papel")
-        print("3. Tijera")
-        opcionJugador = input("Elige una opción: ")
+        hayEmpate = True
 
-        # si escribe algo diferente a 1, 2 o 3 se le vuelve a preguntar
-        while opcionJugador != "1" and opcionJugador != "2" and opcionJugador != "3":
-            opcionJugador = input("Opción no válida, elige 1, 2 o 3: ")
+        # si hay empate la computadora vuelve a elegir y la ronda no cuenta
+        while hayEmpate and not partidaAbandonada:
+            jugadaComputadora = random.choice(jugadasDisponibles)
 
-        opcionJugador = int(opcionJugador)
+            opcionJugador = ""
 
-        if opcionJugador == 1:
-            jugadaJugador = "Piedra"
-        elif opcionJugador == 2:
-            jugadaJugador = "Papel"
-        else:
-            jugadaJugador = "Tijera"
+            # si no confirma el abandono, vuelve a elegir
+            while opcionJugador not in ("1", "2", "3") and not partidaAbandonada:
+                print("\n1. Piedra")
+                print("2. Papel")
+                print("3. Tijera")
+                print("4. Abandonar partida")
+                opcionJugador = input("Elige una opción: ")
 
-        if opcionComputadora == 1:
-            jugadaComputadora = "Piedra"
-        elif opcionComputadora == 2:
-            jugadaComputadora = "Papel"
-        else:
-            jugadaComputadora = "Tijera"
+                while opcionJugador not in ("1", "2", "3", "4"):
+                    opcionJugador = input("Opción no válida, elige 1, 2, 3 o 4: ")
 
-        print(nombreJugador + ":", jugadaJugador, "| Computadora:", jugadaComputadora)
+                if opcionJugador == "4":
+                    confirmacion = input("¿Seguro que quieres abandonar? (s/n): ").lower()
 
-        # piedra gana a tijera, papel gana a piedra y tijera gana a papel
-        if opcionJugador == opcionComputadora:
-            print("Empate, se repite la ronda")
-        elif (opcionJugador == 1 and opcionComputadora == 3) or (opcionJugador == 2 and opcionComputadora == 1) or (opcionJugador == 3 and opcionComputadora == 2):
-            print("¡Ganaste la ronda!")
-            victoriasJugador = victoriasJugador + 1
-            hayEmpate = False
-        else:
-            print("La computadora gana la ronda")
-            victoriasComputadora = victoriasComputadora + 1
-            hayEmpate = False
+                    while confirmacion != "s" and confirmacion != "n":
+                        confirmacion = input("Responde s o n: ").lower()
 
-    print("Marcador:", nombreJugador, victoriasJugador, "-", victoriasComputadora, "Computadora")
+                    if confirmacion == "s":
+                        partidaAbandonada = True
 
-# al terminar las rondas se compara quién ganó más
-print("\nResultado final:", nombreJugador, victoriasJugador, "-", victoriasComputadora, "Computadora")
+            if not partidaAbandonada:
+                jugadaJugador = jugadasDisponibles[int(opcionJugador) - 1]
+
+                print(nombreJugador + ":", jugadaJugador, "| Computadora:", jugadaComputadora)
+
+                if jugadaJugador == jugadaComputadora:
+                    resultadoRonda = "Empate"
+                    empates = empates + 1
+                    print("Empate, la ronda se repite y no cuenta")
+                elif leGanaA[jugadaJugador] == jugadaComputadora:
+                    resultadoRonda = "Gana " + nombreJugador
+                    victoriasJugador = victoriasJugador + 1
+                    hayEmpate = False
+                    print("¡Ganaste la ronda!")
+                else:
+                    resultadoRonda = "Gana Computadora"
+                    victoriasComputadora = victoriasComputadora + 1
+                    hayEmpate = False
+                    print("La computadora gana la ronda")
+
+                historialRondas.append((rondasCompletadas + 1, jugadaJugador, jugadaComputadora, resultadoRonda))
+
+        if not partidaAbandonada:
+            rondasCompletadas = rondasCompletadas + 1
+
+    if partidaAbandonada:
+        print("\nPartida descartada, regresas al inicio")
+    else:
+        partidaTerminada = True
+
+# al terminar las rondas se compara quién tiene más victorias
+print()
 if victoriasJugador > victoriasComputadora:
     print("¡Felicidades", nombreJugador + ", ganaste la partida!")
 elif victoriasComputadora > victoriasJugador:
     print("La computadora ganó la partida")
 else:
     print("La partida terminó en empate")
+
+print("\n===== RESULTADO FINAL Y RESUMEN =====")
+
+for numeroRonda, jugadaRegistradaJugador, jugadaRegistradaComputadora, resultadoRegistrado in historialRondas:
+    print("Ronda", numeroRonda, "->", jugadaRegistradaJugador, "vs", jugadaRegistradaComputadora, "|", resultadoRegistrado)
+
+print("\nVictorias de", nombreJugador + ":", victoriasJugador)
+print("Victorias de la computadora:", victoriasComputadora)
+print("Empates:", empates)
